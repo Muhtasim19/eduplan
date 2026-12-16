@@ -8,38 +8,107 @@
 </head>
 <body>
 
-    <header>
-        <h1>EduPlan Planner</h1>
-        <button id="add-event-btn">+ Add Homework/Event</button>
-    </header>
+    <!-- LOGIN / REGISTER SCREEN (shown when nobody is logged in) -->
+    <section id="auth-screen" class="auth-screen hidden">
+        <div class="auth-box">
+            <h1>EduPlan</h1>
+            <p>Your school planner for tasks and events.</p>
+            <form id="auth-form">
+                <label>Username <input id="auth-username" required></label>
+                <label>Password <input id="auth-password" type="password" required></label>
+                <p id="auth-error" class="error"></p>
+                <button type="submit" id="login-btn">Log in</button>
+                <button type="button" id="register-btn" class="secondary">Create account</button>
+            </form>
+        </div>
+    </section>
 
-    <div class="main-container">
-       
-        <main class="calendar-section">
-            <h2>My Calendar</h2>
-            <div id="calendar-grid" class="calendar-grid">
-                
-                <div class="calendar-day day-header">Mon</div>
-                <div class="calendar-day day-header">Tue</div>
-                <div class="calendar-day day-header">Wed</div>
-                <div class="calendar-day day-header">Thu</div>
-                <div class="calendar-day day-header">Fri</div>
-                <div class="calendar-day">1 <span class="badge math">Math Due</span></div>
-                <div class="calendar-day">2</div>
-                <div class="calendar-day">3</div>
-                <div class="calendar-day">4</div>
-                <div class="calendar-day">5</div>
+    <!-- MAIN APP (shown after logging in) -->
+    <section id="app-screen" class="hidden">
+        <header>
+            <h1>EduPlan Planner</h1>
+            <div>
+                <span id="welcome-text"></span>
+                <button id="add-item-btn">+ Add Item</button>
+                <button id="logout-btn" class="secondary">Log out</button>
             </div>
-        </main>
+        </header>
 
-        
-        <aside class="todo-section">
-            <h2>To-Do List</h2>
-            <ul id="todo-list">
-                <li><input type="checkbox"> Study for History quiz</li>
-                <li><input type="checkbox"> Code the front end template</li>
-            </ul>
-        </aside>
+        <div class="main-container">
+            <main class="calendar-section">
+                <div class="calendar-top">
+                    <button id="prev-month-btn" class="secondary">&lt;</button>
+                    <h2 id="month-title"></h2>
+                    <button id="next-month-btn" class="secondary">&gt;</button>
+                </div>
+                <div id="calendar-grid" class="calendar-grid"></div>
+            </main>
+
+            <aside class="side-section">
+                <div class="panel">
+                    <h2>Due Soon</h2>
+                    <p class="hint">Unfinished tasks due in the next 3 days</p>
+                    <ul id="due-soon-list"></ul>
+                </div>
+
+                <div class="panel">
+                    <h2>To-Do List</h2>
+                    <ul id="todo-list"></ul>
+                </div>
+
+                <div class="panel">
+                    <h2>Categories</h2>
+                    <ul id="category-list"></ul>
+                    <form id="category-form" class="category-form">
+                        <input id="category-name" placeholder="New category (e.g. Math)" required>
+                        <input id="category-color" type="color" value="#3b82f6">
+                        <button type="submit">Add</button>
+                    </form>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ADD / EDIT ITEM FORM (a pop-up window) -->
+    <div id="item-modal" class="modal hidden">
+        <form id="item-form" class="modal-box">
+            <h2 id="item-form-title">Add Item</h2>
+
+            <div id="type-picker" class="type-picker">
+                <label><input type="radio" name="itemType" value="task" checked> Task</label>
+                <label><input type="radio" name="itemType" value="event"> Event</label>
+            </div>
+
+            <label>Title * <input id="item-title" required></label>
+            <label>Date * <input id="item-date" type="date" required></label>
+
+            <!-- Only shown for tasks -->
+            <div id="task-fields">
+                <label>Due time (optional) <input id="item-due-time" type="time"></label>
+            </div>
+
+            <!-- Only shown for events -->
+            <div id="event-fields" class="hidden">
+                <label class="inline"><input id="item-all-day" type="checkbox"> All day</label>
+                <div id="event-time-fields">
+                    <label>Start time <input id="item-start-time" type="time"></label>
+                    <label>End time <input id="item-end-time" type="time"></label>
+                </div>
+            </div>
+
+            <label>Category (optional)
+                <select id="item-category"></select>
+            </label>
+            <label>Notes <textarea id="item-notes" rows="3"></textarea></label>
+
+            <p id="item-error" class="error"></p>
+
+            <div class="modal-buttons">
+                <button type="button" id="delete-item-btn" class="danger hidden">Delete</button>
+                <button type="button" id="cancel-item-btn" class="secondary">Cancel</button>
+                <button type="submit">Save</button>
+            </div>
+        </form>
     </div>
 
     <script src="app.js"></script>
